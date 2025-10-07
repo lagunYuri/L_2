@@ -1,0 +1,17 @@
+function ipv4Parser(ip, subnet) {
+    const ipOctets = ip.split('.').map(Number);
+    const subnetOctets = subnet.split('.').map(Number);
+    
+    const networkOctets = [];
+    const hostOctets = [];
+    
+    for (let i = 0; i < 4; i++) {
+        networkOctets.push(ipOctets[i] & subnetOctets[i]);
+        hostOctets.push(ipOctets[i] & (~subnetOctets[i] & 0xFF));
+    }
+    
+    const networkBlock = networkOctets.join('.');
+    const hostId = hostOctets.join('.');
+    
+    return [networkBlock, hostId];
+}
