@@ -1,0 +1,19 @@
+function hasTwoCubeSums(n) {
+    let found = [];
+    
+    for (let a = 1; a * a * a < n; a++) {
+        for (let b = a + 1; b * b * b < n; b++) {
+            if (a * a * a + b * b * b === n) {
+                for (let i = 0; i < found.length; i++) {
+                    let pair = found[i];
+                    if (a !== pair[0] && a !== pair[1] && b !== pair[0] && b !== pair[1]) {
+                        return true;
+                    }
+                }
+                found.push([a, b]);
+            }
+        }
+    }
+    
+    return false;
+}
