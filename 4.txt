@@ -1,0 +1,12 @@
+function findMissing(list) {
+    const n = list.length;
+    const totalDiff = list[n - 1] - list[0];
+    const expectedDiff = totalDiff / n;
+    
+    for (let i = 1; i < n; i++) {
+        const actualDiff = list[i] - list[i - 1];
+        if (Math.abs(actualDiff) > Math.abs(expectedDiff)) {
+            return list[i - 1] + expectedDiff;
+        }
+    }
+}
